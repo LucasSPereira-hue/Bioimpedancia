@@ -747,10 +747,10 @@
           <div class="bar-marker" id="mark-imc"></div>
         </div>
         <div class="bar-labels">
-          <span>- Abaixo</span>
-          <span>0 Normal</span>
-          <span>+ Sobrepeso</span>
-          <span>++ Obeso</span>
+          <span>- Abaixo (&lt;18,5)</span>
+          <span>0 Normal (18,5–24,9)</span>
+          <span>+ Sobrepeso (25,0–29,9)</span>
+          <span>++ Obeso (≥30,0)</span>
         </div>
       </div>
 
@@ -978,10 +978,10 @@
       // Gordura Corporal (%) e Músculo Esquelético (%): a faixa de referência depende de sexo e idade
       const genericLabels = '<span>- Baixo</span><span>0 Normal</span><span>+ Alto</span><span>++ Muito alto</span>';
       const rangeLabels = (r) =>
-        `<span>- &lt;${fmt(r.low)}</span>` +
-        `<span>0 ${fmt(r.low)}–${fmt(r.normMax)}</span>` +
-        `<span>+ ${fmt(r.normMax + 0.1)}–${fmt(r.highMax)}</span>` +
-        `<span>++ ≥${fmt(r.highMax + 0.1)}</span>`;
+        `<span>- Baixo (&lt;${fmt(r.low)})</span>` +
+        `<span>0 Normal (${fmt(r.low)}–${fmt(r.normMax)})</span>` +
+        `<span>+ Alto (${fmt(r.normMax + 0.1)}–${fmt(r.highMax)})</span>` +
+        `<span>++ Muito alto (≥${fmt(r.highMax + 0.1)})</span>`;
 
       const fRange = hasProfile ? getFatRange(sexo, idade) : null;
       document.getElementById('ref-gordura').textContent = fRange ? fRange.label : 'Informe sexo e idade';
