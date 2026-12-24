@@ -1,10 +1,13 @@
-const CACHE_NAME = 'bioimpedancia-v13';
+const CACHE_NAME = 'bioimpedancia-v17';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
+  './posts.css',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
+  './Logo/logo-card.png',
+  './Foto/foto-card.jpg',
   './lib/html2canvas.min.js',
   './lib/jspdf.umd.min.js'
 ];

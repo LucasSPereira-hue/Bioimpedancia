@@ -16,6 +16,12 @@
   <meta name="apple-mobile-web-app-title" content="Bioimpedância">
   <link rel="apple-touch-icon" href="./icon-192.png">
 
+  <!-- Aba de posts: Tailwind compilado e restrito a #view-posts (gerado por tools/) + fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./posts.css">
+
   <style>
     :root {
       --teal: #1E3A47;
@@ -580,9 +586,56 @@
       .measures-grid.four-cols { grid-template-columns: repeat(2, 1fr); }
       .metrics-input-grid .input-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
     }
+
+    /* ===== Abas: Ficha / Posts de Evolução ===== */
+    .app-tabs {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 100;
+      background: var(--teal);
+      border-bottom: 2px solid var(--gold);
+    }
+    .app-tabs-inner {
+      max-width: 820px;
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+    }
+    .app-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .app-tab:hover { color: #fff; }
+    .app-tab[aria-selected="true"] { color: #fff; box-shadow: inset 0 -3px 0 var(--gold); }
+    #view-ficha { padding-top: 44px; }
+    #view-ficha[hidden], #view-posts[hidden] { display: none !important; }
+    @media print {
+      .app-tabs, #view-posts { display: none !important; }
+      #view-ficha { padding-top: 0; }
+    }
   </style>
 </head>
 <body>
+
+  <nav class="app-tabs" role="tablist" aria-label="Seções do aplicativo">
+    <div class="app-tabs-inner">
+      <button class="app-tab" id="tab-ficha" type="button" role="tab" aria-selected="true" data-tab="ficha">Ficha de Bioimpedância</button>
+      <button class="app-tab" id="tab-posts" type="button" role="tab" aria-selected="false" data-tab="posts">Posts de Evolução</button>
+    </div>
+  </nav>
+
+  <div id="view-ficha" role="tabpanel" aria-labelledby="tab-ficha">
 
   <div class="toolbar">
     <button class="btn btn-outline" id="btnClear" type="button">Limpar Ficha</button>
@@ -876,6 +929,289 @@
     </footer>
   </main>
 
+  </div><!-- /view-ficha -->
+
+  <!-- ===== ABA: POSTS DE EVOLUÇÃO (gerador de imagem para Instagram) ===== -->
+  <div id="view-posts" role="tabpanel" aria-labelledby="tab-posts" hidden>
+    <div class="min-h-full flex flex-col lg:flex-row">
+  <!-- PAINEL LATERAL ESQUERDO: EDITOR -->
+  <aside class="w-full lg:w-[440px] xl:w-[460px] shrink-0 bg-[#12282F] border-b lg:border-b-0 lg:border-r border-[#C59B57]/25 flex flex-col lg:h-[calc(100vh-44px)]">
+    <!-- Topo do editor -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between bg-[#0E2026]">
+      <div>
+        <span class="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#C59B57]">Gerador Editorial</span>
+        <h1 class="text-lg font-bold text-[#F4F6F7] leading-tight">Evolução em números</h1>
+      </div>
+    </div>
+
+    <!-- Controles roláveis -->
+    <div class="flex-1 overflow-y-auto custom-scroll p-5 space-y-6">
+
+      <!-- 1. Formato de Saída -->
+      <section class="space-y-2.5">
+        <label class="block text-xs font-semibold uppercase tracking-wider text-[#E0C082]">
+          1. Formato da Imagem
+        </label>
+        <div class="grid grid-cols-3 gap-2" id="formatSelector">
+          <button type="button" data-format="4:5"
+            class="format-btn p-2.5 rounded-xl border text-center transition-all cursor-pointer bg-[#C59B57] text-[#11262D] border-[#E0C082] font-semibold shadow-md">
+            <div class="text-xs font-bold">Feed 4:5</div>
+            <div class="text-[10px] opacity-80">1080×1350</div>
+          </button>
+          <button type="button" data-format="1:1"
+            class="format-btn p-2.5 rounded-xl border text-center transition-all cursor-pointer bg-[#1B3B44]/60 text-[#F4F6F7] border-white/15 hover:border-[#C59B57]/60">
+            <div class="text-xs font-bold">Quadrado 1:1</div>
+            <div class="text-[10px] opacity-75">1080×1080</div>
+          </button>
+          <button type="button" data-format="9:16"
+            class="format-btn p-2.5 rounded-xl border text-center transition-all cursor-pointer bg-[#1B3B44]/60 text-[#F4F6F7] border-white/15 hover:border-[#C59B57]/60">
+            <div class="text-xs font-bold">Stories 9:16</div>
+            <div class="text-[10px] opacity-75">1080×1920</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Cabeçalho e Identidade -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E0C082]">
+          2. Cabeçalho
+        </h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-[#B8C9CE] mb-1">Nome profissional</label>
+            <input id="inputName" type="text" value="Dra. Aline Lucas"
+              class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#B8C9CE] mb-1">@ do Instagram</label>
+            <input id="inputHandle" type="text" value="@dra.alinelucas"
+              class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-[#B8C9CE] mb-1">Categoria (topo direito)</label>
+          <input id="inputCategory" type="text" value="ESTÉTICA AVANÇADA"
+            class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+        </div>
+        <p class="text-[11px] text-[#B8C9CE] leading-snug">
+          A foto (pasta Foto) e a logo (pasta Logo) da Dra. Aline já vêm fixas no card.
+        </p>
+      </section>
+
+      <!-- 3. Título Principal -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E0C082]">
+          3. Título do Card
+        </h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-[#B8C9CE] mb-1">Título (Off-White)</label>
+            <input id="inputTitle1" type="text" value="Evolução"
+              class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#B8C9CE] mb-1">Destaque (Dourado)</label>
+            <input id="inputTitle2" type="text" value="em números"
+              class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-[#B8C9CE] mb-1">Subtítulo / @ do paciente</label>
+          <input id="inputSubtitle" type="text" value="@paciente · Protocolo Personalizado"
+            class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+        </div>
+      </section>
+
+      <!-- 4. Tabela Comparativa -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E0C082]">
+            4. Tabela de Evolução
+          </h2>
+          <button id="btnAutoCalc" type="button"
+            class="text-[11px] px-2.5 py-1 rounded-md bg-[#C59B57]/15 hover:bg-[#C59B57]/25 text-[#E0C082] border border-[#C59B57]/40 transition-colors cursor-pointer"
+            title="Calcula automaticamente a diferença para linhas numéricas">
+            ⚡ Calcular diferenças
+          </button>
+        </div>
+
+        <!-- Cabeçalhos das 3 colunas de dados -->
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10px] text-[#B8C9CE] mb-1">Coluna 1</label>
+            <input id="inputCol1" type="text" value="Início"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-[#0E2026] border border-white/15 text-xs text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-[#B8C9CE] mb-1">Coluna 2</label>
+            <input id="inputCol2" type="text" value="Atual / Final"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-[#0E2026] border border-white/15 text-xs text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-[#B8C9CE] mb-1">Coluna 3</label>
+            <input id="inputCol3" type="text" value="Diferença"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-[#0E2026] border border-white/15 text-xs text-[#E0C082] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+        </div>
+
+        <!-- Linhas dinâmicas -->
+        <div id="rowsEditor" class="space-y-2.5"></div>
+
+        <button id="btnAddRow" type="button"
+          class="w-full py-2.5 rounded-xl border border-dashed border-[#C59B57]/60 text-xs font-semibold text-[#E0C082] hover:bg-[#C59B57]/10 transition-colors cursor-pointer">
+          + Adicionar nova linha
+        </button>
+      </section>
+
+      <!-- 5. Notas e Rodapé -->
+      <section class="space-y-3 pt-4 border-t border-white/10">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-[#E0C082]">
+          5. Nota &amp; Rodapé
+        </h2>
+        <div>
+          <label class="block text-[11px] text-[#B8C9CE] mb-1">Nota de rodapé da tabela</label>
+          <textarea id="inputNote" rows="2"
+            class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-xs text-[#F4F6F7] focus:outline-none focus:border-[#C59B57] resize-none">*Valores aproximados, estimados a partir de avaliação individual.</textarea>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-[#B8C9CE] mb-1">Chamada (CTA)</label>
+            <input id="inputCta" type="text" value="Agende a sua avaliação"
+              class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#B8C9CE] mb-1">Assinatura / Cidade</label>
+            <input id="inputFooterSub" type="text" value="@dra.alinelucas · Jundiaí/SP"
+              class="w-full px-3 py-2 rounded-lg bg-[#0E2026] border border-white/15 text-sm text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Rodapé fixo do editor: Botão de Exportação -->
+    <div class="p-4 border-t border-[#C59B57]/25 bg-[#0E2026]">
+      <button id="btnDownload" type="button"
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#C59B57] to-[#E0C082] hover:brightness-105 active:scale-[0.99] text-[#11262D] font-bold text-sm shadow-lg shadow-[#C59B57]/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+        </svg>
+        <span id="downloadBtnText">Baixar Imagem PNG (1080×1350)</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ÁREA DIREITA: PREVIEW AO VIVO -->
+  <main class="flex-1 stage-bg flex flex-col items-center justify-center p-4 sm:p-8 lg:h-[calc(100vh-44px)] overflow-hidden relative">
+    <div class="mb-3 flex items-center gap-3 text-xs text-[#B8C9CE]">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#C59B57]"></span>
+      <span>Pré-visualização em tempo real</span>
+      <span id="previewDimBadge" class="px-2 py-0.5 rounded bg-[#1B3B44] border border-[#C59B57]/35 text-[#E0C082] font-mono text-[11px]">
+        1080 × 1350 px
+      </span>
+    </div>
+
+    <!-- Container escalado proporcionalmente -->
+    <div id="stageWrapper" class="flex items-center justify-center w-full h-full max-h-[82vh] overflow-hidden">
+      <div id="cardScaleBox" class="origin-center shadow-2xl shadow-black/60 rounded-none">
+        <!-- O CARD EM RESOLUÇÃO REAL (1080px de largura) -->
+        <div id="captureCard" class="card-bg relative flex flex-col justify-between text-[#F4F6F7] overflow-hidden"
+          style="width: 1080px; height: 1350px; padding: 76px 82px;">
+
+          <!-- Detalhe de borda superior dourada editorial -->
+          <div class="absolute top-0 left-0 right-0 h-[10px]"
+            style="background: linear-gradient(90deg, #C59B57 0%, #E0C082 50%, #C59B57 100%);"></div>
+
+          <!-- BLOCO SUPERIOR -->
+          <div>
+            <!-- Cabeçalho -->
+            <div class="flex items-center justify-between gap-6">
+              <div class="flex items-center gap-5">
+                <!-- Foto de perfil circular (Foto/foto-card.jpg; sem o arquivo, mostra as iniciais) -->
+                <div class="w-[104px] h-[104px] rounded-full p-[3px] shrink-0"
+                  style="background: linear-gradient(135deg, #E0C082, #C59B57);">
+                  <div id="cardAvatarWrap" class="w-full h-full rounded-full bg-[#11262D] flex items-center justify-center overflow-hidden">
+                    <span id="cardAvatarInitials" class="text-[36px] font-bold tracking-tight text-[#E0C082]">AL</span>
+                    <img id="cardAvatarImg" src="" alt="Foto de perfil" class="w-full h-full object-cover hidden" />
+                  </div>
+                </div>
+                <!-- Nome e @ -->
+                <div>
+                  <div class="flex items-center gap-3">
+                    <h2 id="cardName" class="text-[34px] font-bold leading-tight text-[#F4F6F7]">Dra. Aline Lucas</h2>
+                    <!-- Selo dourado discreto -->
+                    <span class="inline-flex items-center justify-center w-[28px] h-[28px] rounded-full bg-[#C59B57] text-[#11262D]">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                  <p id="cardHandle" class="text-[24px] text-[#B8C9CE] font-normal mt-0.5">@dra.alinelucas</p>
+                </div>
+              </div>
+
+              <!-- Categoria direita -->
+              <div id="cardCategory" class="text-right text-[20px] font-semibold tracking-[0.22em] uppercase text-[#E0C082] max-w-[300px] leading-snug">
+                ESTÉTICA AVANÇADA
+              </div>
+            </div>
+
+            <!-- Linha divisória dourada fina -->
+            <div class="w-full h-[2px] my-[44px]"
+              style="background: linear-gradient(90deg, #C59B57 0%, rgba(224,192,130,0.45) 70%, rgba(197,155,87,0.12) 100%);"></div>
+
+            <!-- Título Principal -->
+            <div id="titleBlock" class="mb-[56px]">
+              <h1 class="text-[76px] font-bold leading-[1.06] tracking-[-0.02em]">
+                <span id="cardTitle1" class="text-[#F4F6F7]">Evolução</span>
+                <span id="cardTitle2" class="text-[#C59B57]"> em números</span>
+              </h1>
+              <p id="cardSubtitle" class="text-[32px] text-[#B8C9CE] font-normal mt-4">@paciente · Protocolo Personalizado</p>
+            </div>
+
+            <!-- Tabela Comparativa -->
+            <div class="w-full">
+              <!-- Cabeçalho da Tabela -->
+              <div class="grid items-end pb-[24px] border-b border-[#C59B57]/35"
+                style="grid-template-columns: 1.5fr 0.85fr 0.95fr 0.95fr;">
+                <div></div>
+                <div id="cardCol1" class="text-[24px] font-medium text-[#B8C9CE] text-right pr-4">Início</div>
+                <div id="cardCol2" class="text-[24px] font-medium text-[#B8C9CE] text-right pr-4">Atual / Final</div>
+                <div id="cardCol3" class="text-[24px] font-semibold text-[#E0C082] text-right">Diferença</div>
+              </div>
+
+              <!-- Linhas da Tabela -->
+              <div id="cardRows" class="divide-y divide-white/10"></div>
+
+              <!-- Nota de rodapé -->
+              <p id="cardNote" class="text-[21px] text-[#B8C9CE]/90 italic mt-[36px] leading-relaxed">
+                *Valores aproximados, estimados a partir de avaliação individual.
+              </p>
+            </div>
+          </div>
+
+          <!-- RODAPÉ DO CARD -->
+          <div class="pt-[38px] border-t border-[#C59B57]/30 flex items-center justify-between gap-6">
+            <div>
+              <p id="cardCta" class="text-[32px] font-semibold text-[#E0C082] leading-tight">Agende a sua avaliação</p>
+              <p id="cardFooterSub" class="text-[24px] text-[#B8C9CE] mt-1.5">@dra.alinelucas · Jundiaí/SP</p>
+            </div>
+
+            <!-- Logo da Dra. Aline Lucas (arquivo da pasta Logo) -->
+            <div id="cardLogoWrap" class="w-[168px] h-[168px] shrink-0 flex items-center justify-center">
+              <img id="cardLogoImg" src="./Logo/logo-card.png" alt="Logo Dra. Aline Lucas" class="w-full h-full object-contain" />
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+    </div>
+
+    <!-- Toast de Feedback (substitui alert) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-[#11262D] border border-[#C59B57] text-[#E0C082] text-sm font-medium shadow-2xl hidden"></div>
+  </div>
+
   <!-- Bibliotecas locais (funcionam offline) para gerar o PDF -->
   <script src="./lib/html2canvas.min.js"></script>
   <script src="./lib/jspdf.umd.min.js"></script>
@@ -1103,7 +1439,7 @@
       s.style.borderRadius = '0';
       s.style.overflow = 'visible';
 
-      doc.querySelectorAll('input, select, textarea').forEach((el) => {
+      s.querySelectorAll('input, select, textarea').forEach((el) => {
         const cs = win.getComputedStyle(el);
         const rect = el.getBoundingClientRect();
         let text = el.value || '';
@@ -1287,6 +1623,402 @@
 
     loadState();
     updateCalculations();
+  </script>
+
+  <!-- Aba "Posts de Evolução": script isolado para não colidir com o da ficha -->
+  <script>
+  (function () {
+    // =========================================================================
+    // Estado Inicial da Aplicação (nada é salvo: cada abertura começa do zero)
+    // =========================================================================
+    const FORMATS = {
+      '4:5':  { width: 1080, height: 1350, label: '1080×1350', padY: 76,  titleSize: 76,  rowPy: 34, logoSize: 168, mbTitle: 56 },
+      '1:1':  { width: 1080, height: 1080, label: '1080×1080', padY: 54,  titleSize: 64,  rowPy: 22, logoSize: 144, mbTitle: 34 },
+      '9:16': { width: 1080, height: 1920, label: '1080×1920', padY: 130, titleSize: 84,  rowPy: 46, logoSize: 192, mbTitle: 84 }
+    };
+
+    // Foto de perfil fixa (recorte quadrado de Foto/aline-2.jpg, gerado para o círculo do card)
+    const AVATAR_SRC = './Foto/foto-card.jpg';
+
+    let currentFormat = '4:5';
+
+    let rows = [
+      { id: 1, metric: 'Peso',              start: '', final: '', diff: '', accent: 'champagne' },
+      { id: 2, metric: 'Gordura corporal',  start: '', final: '', diff: '', accent: 'champagne' },
+      { id: 3, metric: 'Massa de gordura*', start: '', final: '', diff: '', accent: 'gold' },
+      { id: 4, metric: 'Massa magra*',      start: '', final: '', diff: '', accent: 'gold' }
+    ];
+
+    let nextRowId = 5;
+
+    // Utilitário de Toast (sem usar alert)
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('toast-enter');
+      }, 2800);
+    }
+
+    // Escapa HTML para segurança
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // Foto de perfil fixa: carrega Foto/foto-card.jpg (se falhar, mantém as iniciais "AL")
+    // =========================================================================
+    const cardAvatarImg = document.getElementById('cardAvatarImg');
+    const cardAvatarInitials = document.getElementById('cardAvatarInitials');
+
+    function loadAvatar() {
+      const probe = new Image();
+      probe.onload = () => {
+        cardAvatarImg.src = probe.src;
+        cardAvatarImg.classList.remove('hidden');
+        cardAvatarInitials.classList.add('hidden');
+      };
+      probe.onerror = () => {
+        showToast('Foto não encontrada em Foto/foto-card.jpg');
+      };
+      probe.src = AVATAR_SRC;
+    }
+
+    // =========================================================================
+    // Renderização das Linhas no Editor Lateral
+    // =========================================================================
+    function renderRowsEditor() {
+      const container = document.getElementById('rowsEditor');
+      container.innerHTML = '';
+
+      rows.forEach((row) => {
+        const el = document.createElement('div');
+        el.className = 'p-3 rounded-xl bg-[#0E2026] border border-white/10 space-y-2';
+        el.innerHTML = `
+          <div class="flex items-center gap-2">
+            <input type="text" data-id="${row.id}" data-field="metric" value="${escapeHtml(row.metric)}"
+              placeholder="Nome da métrica"
+              class="row-input flex-1 px-2.5 py-1.5 rounded-lg bg-[#142D35] border border-white/10 text-xs font-medium text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+            <button type="button" data-id="${row.id}"
+              class="btn-toggle-color px-2 py-1 rounded-md text-[10px] border transition-colors cursor-pointer ${row.accent === 'champagne' ? 'border-[#E0C082]/60 text-[#E0C082] bg-[#E0C082]/10' : 'border-[#C59B57]/60 text-[#C59B57] bg-[#C59B57]/10'}"
+              title="Alternar tom dourado/champanhe da diferença">
+              ${row.accent === 'champagne' ? 'Champanhe' : 'Dourado'}
+            </button>
+            <button type="button" data-id="${row.id}"
+              class="btn-remove-row w-7 h-7 rounded-lg flex items-center justify-center text-[#B8C9CE] hover:text-red-300 hover:bg-red-500/15 transition-colors cursor-pointer"
+              title="Remover linha">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" data-id="${row.id}" data-field="start" value="${escapeHtml(row.start)}"
+              placeholder="Início"
+              class="row-input px-2.5 py-1.5 rounded-lg bg-[#142D35] border border-white/10 text-xs text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+            <input type="text" data-id="${row.id}" data-field="final" value="${escapeHtml(row.final)}"
+              placeholder="Final"
+              class="row-input px-2.5 py-1.5 rounded-lg bg-[#142D35] border border-white/10 text-xs text-[#F4F6F7] focus:outline-none focus:border-[#C59B57]" />
+            <input type="text" data-id="${row.id}" data-field="diff" value="${escapeHtml(row.diff)}"
+              placeholder="Diferença"
+              class="row-input px-2.5 py-1.5 rounded-lg bg-[#142D35] border border-[#C59B57]/35 text-xs font-semibold text-[#E0C082] focus:outline-none focus:border-[#C59B57]" />
+          </div>
+        `;
+        container.appendChild(el);
+      });
+
+      // Eventos de edição em tempo real
+      container.querySelectorAll('.row-input').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const id = Number(e.target.dataset.id);
+          const field = e.target.dataset.field;
+          const item = rows.find(r => r.id === id);
+          if (item) {
+            item[field] = e.target.value;
+            renderCardRows();
+          }
+        });
+      });
+
+      // Remover linha
+      container.querySelectorAll('.btn-remove-row').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.dataset.id);
+          if (rows.length <= 1) {
+            showToast('Mantenha pelo menos uma linha na tabela.');
+            return;
+          }
+          rows = rows.filter(r => r.id !== id);
+          renderRowsEditor();
+          renderCardRows();
+        });
+      });
+
+      // Alternar cor da diferença (Dourado / Champanhe)
+      container.querySelectorAll('.btn-toggle-color').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = Number(e.currentTarget.dataset.id);
+          const item = rows.find(r => r.id === id);
+          if (item) {
+            item.accent = item.accent === 'champagne' ? 'gold' : 'champagne';
+            renderRowsEditor();
+            renderCardRows();
+          }
+        });
+      });
+    }
+
+    // =========================================================================
+    // Renderização das Linhas no Card ao Vivo
+    // =========================================================================
+    function renderCardRows() {
+      const container = document.getElementById('cardRows');
+      const cfg = FORMATS[currentFormat];
+      container.innerHTML = '';
+
+      rows.forEach(row => {
+        const div = document.createElement('div');
+        div.className = 'grid items-center';
+        div.style.gridTemplateColumns = '1.5fr 0.85fr 0.95fr 0.95fr';
+        div.style.paddingTop = cfg.rowPy + 'px';
+        div.style.paddingBottom = cfg.rowPy + 'px';
+
+        const diffColor = row.accent === 'champagne' ? '#E0C082' : '#C59B57';
+
+        div.innerHTML = `
+          <div class="text-[31px] font-semibold text-[#F4F6F7] pr-4 leading-snug">${escapeHtml(row.metric)}</div>
+          <div class="text-[31px] font-normal text-[#F4F6F7]/90 text-right pr-4 tabular-nums">${escapeHtml(row.start)}</div>
+          <div class="text-[31px] font-medium text-[#F4F6F7] text-right pr-4 tabular-nums">${escapeHtml(row.final)}</div>
+          <div class="text-[31px] font-bold text-right tabular-nums" style="color: ${diffColor};">${escapeHtml(row.diff)}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // =========================================================================
+    // Cálculo Automático da Diferença (quando numérico)
+    // =========================================================================
+    function parseNumericValue(str) {
+      if (!str) return null;
+      const cleaned = str.replace(/\s+/g, '');
+      const match = cleaned.match(/(-?\d+(?:[.,]\d+)?)(.*)/);
+      if (!match) return null;
+      const num = parseFloat(match[1].replace(',', '.'));
+      if (isNaN(num)) return null;
+      const unit = match[2] || '';
+      return { num, unit };
+    }
+
+    document.getElementById('btnAutoCalc').addEventListener('click', () => {
+      let updated = 0;
+      rows.forEach(row => {
+        const s = parseNumericValue(row.start);
+        const f = parseNumericValue(row.final);
+        if (s && f) {
+          const diff = f.num - s.num;
+          const sign = diff > 0 ? '+' : '';
+          const formatted = diff.toFixed(1).replace('.', ',');
+          let unit = f.unit || s.unit || '';
+          if (unit.trim() === '%') unit = ' p.p.';
+          else if (unit) unit = ' ' + unit.trim();
+          row.diff = `${sign}${formatted}${unit}`;
+          updated++;
+        }
+      });
+      renderRowsEditor();
+      renderCardRows();
+      showToast(updated > 0 ? `${updated} diferença(s) calculada(s)!` : 'Nenhum par numérico encontrado.');
+    });
+
+    // Adicionar nova linha
+    document.getElementById('btnAddRow').addEventListener('click', () => {
+      rows.push({
+        id: nextRowId++,
+        metric: '',
+        start: '',
+        final: '',
+        diff: '',
+        accent: 'champagne'
+      });
+      renderRowsEditor();
+      renderCardRows();
+    });
+
+    // =========================================================================
+    // Vinculação de Campos de Texto em Tempo Real
+    // =========================================================================
+    const bindings = [
+      { input: 'inputName',      target: 'cardName' },
+      { input: 'inputHandle',    target: 'cardHandle' },
+      { input: 'inputCategory',  target: 'cardCategory' },
+      { input: 'inputTitle1',    target: 'cardTitle1' },
+      { input: 'inputTitle2',    target: 'cardTitle2', prefix: ' ' },
+      { input: 'inputSubtitle',  target: 'cardSubtitle' },
+      { input: 'inputCol1',      target: 'cardCol1' },
+      { input: 'inputCol2',      target: 'cardCol2' },
+      { input: 'inputCol3',      target: 'cardCol3' },
+      { input: 'inputNote',      target: 'cardNote' },
+      { input: 'inputCta',       target: 'cardCta' },
+      { input: 'inputFooterSub', target: 'cardFooterSub' }
+    ];
+
+    bindings.forEach(({ input, target, prefix = '' }) => {
+      const inp = document.getElementById(input);
+      const tgt = document.getElementById(target);
+      inp.addEventListener('input', () => {
+        tgt.textContent = prefix + inp.value;
+      });
+    });
+
+    // =========================================================================
+    // Alternância de Formato e Escala Proporcional do Preview
+    // =========================================================================
+    function applyFormat(formatKey) {
+      currentFormat = formatKey;
+      const cfg = FORMATS[formatKey];
+      const card = document.getElementById('captureCard');
+
+      card.style.width = cfg.width + 'px';
+      card.style.height = cfg.height + 'px';
+      card.style.padding = `${cfg.padY}px 82px`;
+
+      document.getElementById('titleBlock').style.marginBottom = cfg.mbTitle + 'px';
+      document.querySelector('#titleBlock h1').style.fontSize = cfg.titleSize + 'px';
+
+      const logoWrap = document.getElementById('cardLogoWrap');
+      logoWrap.style.width = cfg.logoSize + 'px';
+      logoWrap.style.height = cfg.logoSize + 'px';
+
+      document.getElementById('previewDimBadge').textContent = `${cfg.width} × ${cfg.height} px`;
+      document.getElementById('downloadBtnText').textContent = `Baixar Imagem PNG (${cfg.label})`;
+
+      // Atualiza visual dos botões
+      document.querySelectorAll('.format-btn').forEach(btn => {
+        const isActive = btn.dataset.format === formatKey;
+        btn.className = isActive
+          ? 'format-btn p-2.5 rounded-xl border text-center transition-all cursor-pointer bg-[#C59B57] text-[#11262D] border-[#E0C082] font-semibold shadow-md'
+          : 'format-btn p-2.5 rounded-xl border text-center transition-all cursor-pointer bg-[#1B3B44]/60 text-[#F4F6F7] border-white/15 hover:border-[#C59B57]/60';
+      });
+
+      renderCardRows();
+      updatePreviewScale();
+    }
+
+    function updatePreviewScale() {
+      const wrapper = document.getElementById('stageWrapper');
+      const scaleBox = document.getElementById('cardScaleBox');
+      const cfg = FORMATS[currentFormat];
+      if (!wrapper.clientWidth) return; // aba oculta: sem medidas
+
+      const availW = wrapper.clientWidth - 20;
+      const availH = Math.max(320, wrapper.clientHeight - 20);
+      const scale = Math.min(availW / cfg.width, availH / cfg.height, 0.56);
+
+      scaleBox.style.transform = `scale(${scale})`;
+    }
+
+    document.querySelectorAll('.format-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyFormat(btn.dataset.format));
+    });
+
+    window.addEventListener('resize', updatePreviewScale);
+
+    // =========================================================================
+    // Exportação em Alta Resolução com html2canvas
+    // =========================================================================
+    document.getElementById('btnDownload').addEventListener('click', async () => {
+      const btn = document.getElementById('btnDownload');
+      const btnText = document.getElementById('downloadBtnText');
+      const originalText = btnText.textContent;
+      const cfg = FORMATS[currentFormat];
+      let clone = null;
+
+      try {
+        btn.disabled = true;
+        btn.classList.add('opacity-75');
+        btnText.textContent = 'Gerando imagem em alta resolução...';
+
+        // Clona o card fora da tela sem transform/scale para captura pixel-perfect
+        const originalCard = document.getElementById('captureCard');
+        clone = originalCard.cloneNode(true);
+        clone.style.position = 'fixed';
+        clone.style.left = '-99999px';
+        clone.style.top = '0';
+        clone.style.transform = 'none';
+        clone.style.margin = '0';
+        document.getElementById('view-posts').appendChild(clone); // dentro da aba, para valerem os estilos
+
+        // Aguarda fontes, foto de perfil e renderização
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const cloneImgs = clone.querySelectorAll('#cardAvatarImg, #cardLogoImg');
+        for (const img of cloneImgs) {
+          if (img.classList.contains('hidden') || !img.decode) continue;
+          try { await img.decode(); } catch (e) { /* segue sem a imagem se falhar */ }
+        }
+        await new Promise(r => setTimeout(r, 120));
+
+        const canvas = await html2canvas(clone, {
+          width: cfg.width,
+          height: cfg.height,
+          scale: 1,
+          useCORS: true,
+          backgroundColor: '#1B3B44',
+          logging: false
+        });
+
+        // Download do arquivo PNG
+        const link = document.createElement('a');
+        const slug = currentFormat.replace(':', 'x');
+        link.download = `evolucao-dra-aline-lucas-${slug}.png`;
+        link.href = canvas.toDataURL('image/png', 1.0);
+        link.click();
+
+        showToast(`Imagem ${cfg.label} baixada com sucesso!`);
+      } catch (err) {
+        console.error(err);
+        showToast('Erro ao gerar imagem. Tente novamente.');
+      } finally {
+        if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
+        btn.disabled = false;
+        btn.classList.remove('opacity-75');
+        btnText.textContent = originalText;
+      }
+    });
+
+    // Inicialização (a aba começa oculta; o preview é reajustado quando ela abre)
+    renderRowsEditor();
+    applyFormat('4:5');
+    loadAvatar();
+    window.postsOnShow = updatePreviewScale;
+  
+  })();
+  </script>
+
+  <!-- Troca de abas (#posts na URL abre direto a aba de posts) -->
+  <script>
+    (function () {
+      const views = { ficha: document.getElementById('view-ficha'), posts: document.getElementById('view-posts') };
+      const tabs = document.querySelectorAll('.app-tab');
+
+      function showTab(name) {
+        if (!views[name]) name = 'ficha';
+        Object.keys(views).forEach((k) => { views[k].hidden = (k !== name); });
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+        window.scrollTo(0, 0);
+        if (name === 'posts' && typeof window.postsOnShow === 'function') window.postsOnShow();
+        try { history.replaceState(null, '', name === 'posts' ? '#posts' : location.pathname + location.search); } catch (e) {}
+      }
+
+      tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+      showTab(location.hash === '#posts' ? 'posts' : 'ficha');
+    })();
   </script>
 
   <!-- Registo do Service Worker (PWA) -->
